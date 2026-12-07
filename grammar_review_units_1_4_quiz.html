@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Review – Units 1–4 | CTUT</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--blue:#2457c5;--blue2:#eaf0ff;--green:#13804a;--greenbg:#e8f7ef;--red:#bd3030;--redbg:#fff0f0;--line:#e4e9f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#173b88,#3268d5);color:#fff;padding:28px 18px}
+.wrap{max-width:920px;margin:auto;padding:0 16px}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}header p{margin:0;color:#e4ecff}
+main{padding:22px 0 50px}.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #17203308}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,button{font:inherit;border-radius:10px;padding:10px 13px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+button{cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:hover{filter:brightness(.97)}
+.progress{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden;margin-top:14px}.bar{height:100%;width:0;background:#3b73e6;transition:width .2s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:var(--blue2);color:var(--blue);padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.qtitle{font-size:18px;font-weight:700;margin:12px 0}
+.options{display:grid;gap:9px}.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:500}
+.opt .letter{font-weight:800;color:var(--blue);min-width:22px}.opt.selected{border-color:var(--blue);background:var(--blue2)}
+.opt.correct{border-color:var(--green);background:var(--greenbg)}.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.opt:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:13px;padding:12px 14px;border-radius:11px}.feedback.show{display:block}.feedback.good{background:var(--greenbg);color:#125c39}.feedback.bad{background:var(--redbg);color:#8f2424}
+.explain{margin-top:5px;color:inherit}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.nav button{min-width:105px}.small{font-size:13px;color:var(--muted)}
+#result{display:none}.resultbig{font-size:34px;color:var(--blue);font-weight:800}
+.reviewitem{padding:12px 0;border-top:1px solid var(--line)}.reviewitem b{display:block}.reviewitem small{color:var(--muted)}
+@media(max-width:540px){.stats{gap:6px}.stat{padding:8px 4px}.panel,.question{padding:14px}.nav button{min-width:0;flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>GRAMMAR REVIEW – UNITS 1–4</h1><p>Trắc nghiệm ôn tập và nhận diện bẫy ngữ pháp · CTUT</p></div></header>
+<main class="wrap">
+<section class="panel">
+ <div class="stats">
+  <div class="stat"><b id="done">0/60</b><span>Đã làm</span></div>
+  <div class="stat"><b id="score">0</b><span>Câu đúng</span></div>
+  <div class="stat"><b id="percent">0%</b><span>Tỉ lệ đúng</span></div>
+ </div>
+ <div class="controls">
+  <label for="unit">Lọc nội dung:</label>
+  <select id="unit"><option value="all">Tất cả Units 1–4</option><option value="1">Unit 1 – Lifestyle</option><option value="2">Unit 2 – Competitions</option><option value="3">Unit 3 – Transport</option><option value="4">Unit 4 – Challenges</option></select>
+  <button id="shuffle">Trộn câu</button><button id="restart">Làm lại</button>
+ </div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <p class="small" style="margin-bottom:0">Chọn một đáp án để xem đúng/sai và giải thích ngay. Có thể chuyển câu sau khi trả lời.</p>
+</section>
+<section id="quiz">
+ <div class="question">
+  <div class="meta"><span id="counter">Câu 1</span><span class="tag" id="unitname">UNIT 1</span></div>
+  <div class="qtitle" id="question">Đang tải câu hỏi...</div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="nav"><button id="prev">← Câu trước</button><button class="primary" id="next">Câu tiếp theo →</button></div>
+ </div>
+</section>
+<section class="panel" id="result">
+ <h2>Hoàn thành bài ôn tập!</h2><div class="resultbig" id="finalscore"></div><p id="message"></p>
+ <button class="primary" id="again">Làm lại bài</button>
+ <h3>Những câu cần xem lại</h3><div id="wronglist"></div>
+</section>
+</main>
+<script>
+const bank = [
+{u:1,q:"My brother usually _____ up at 6 a.m.",o:["get","gets","is getting","getting"],a:1,e:"Chủ ngữ My brother = he (ngôi thứ ba số ít), thói quen usually → Present Simple; động từ thêm -s: gets.",t:"usually + hiện tại đơn; ngôi thứ ba số ít"},
+{u:1,q:"She _____ TV right now. Please be quiet.",o:["watches","watch","is watching","watching"],a:2,e:"Right now diễn tả hành động đang xảy ra → am/is/are + V-ing. She đi với is.",t:"right now → hiện tại tiếp diễn"},
+{u:1,q:"Which sentence is correct?",o:["He don't like coffee.","He doesn't likes coffee.","He doesn't like coffee.","He not like coffee."],a:2,e:"Phủ định hiện tại đơn với he: doesn't + V nguyên mẫu. Không thêm -s vào likes sau doesn't.",t:"doesn't + V-inf, không phải V-s"},
+{u:1,q:"My sister _____ English every evening.",o:["study","studys","studies","is study"],a:2,e:"Study kết thúc bằng phụ âm + y nên đổi y thành -ies: studies.",t:"phụ âm + y → ies"},
+{u:1,q:"Tom _____ his homework at the moment.",o:["does","do","is doing","doing"],a:2,e:"At the moment là dấu hiệu hiện tại tiếp diễn: is + doing.",t:"at the moment"},
+{u:1,q:"Choose the correct sentence.",o:["She is always happy.","She always is happy.","She is happy alwaysly.","She always happy."],a:0,e:"Với động từ to be, trạng từ tần suất đứng sau to be: is always.",t:"trạng từ tần suất + vị trí với to be"},
+{u:1,q:"I _____ know the answer.",o:["am not","don't","doesn't","not"],a:1,e:"Know là động từ chỉ trạng thái, thường không dùng tiếp diễn trong nghĩa thông thường. I don't know.",t:"know thường không dùng V-ing"},
+{u:1,q:"Look! The children _____ in the garden.",o:["play","plays","are playing","is playing"],a:2,e:"Look! báo hiệu hành động đang diễn ra. The children = they → are playing.",t:"Look! + hiện tại tiếp diễn"},
+{u:1,q:"Which word usually signals the Present Simple?",o:["now","at the moment","every day","right now"],a:2,e:"Every day diễn tả thói quen/lặp lại → Present Simple.",t:"every day vs now"},
+{u:1,q:"She doesn't usually _____ late.",o:["gets up","getting up","get up","got up"],a:2,e:"Sau trợ động từ doesn't dùng động từ nguyên mẫu. Usually đứng sau doesn't và trước động từ chính.",t:"doesn't + usually + V-inf"},
+{u:1,q:"Choose the correct form: He _____ to school by bus every day.",o:["go","goes","is go","going"],a:1,e:"Every day → hiện tại đơn; he → goes (động từ go thêm -es).",t:"go → goes"},
+{u:1,q:"I _____ this movie. It is really interesting.",o:["am liking","likes","like","liking"],a:2,e:"Like là động từ chỉ trạng thái, thường dùng hiện tại đơn trong nghĩa này: I like.",t:"stative verb"},
+{u:1,q:"Which sentence describes an action happening around the present period, not necessarily this exact second?",o:["I work every Monday.","I am studying a lot this week.","He goes to school by bus.","Water boils at 100°C."],a:1,e:"Present Continuous có thể diễn tả hoạt động đang diễn ra trong khoảng thời gian hiện tại: this week.",t:"hiện tại tiếp diễn trong giai đoạn hiện tại"},
+{u:1,q:"The bus _____ at 7:30 every morning.",o:["is leaving","leave","leaves","leaving"],a:2,e:"Lịch trình cố định có thể dùng Present Simple. The bus (số ít) → leaves.",t:"lịch trình cố định"},
+{u:1,q:"They _____ football now, so they can't answer the phone.",o:["play","are playing","plays","played"],a:1,e:"Now → Present Continuous; they + are + V-ing.",t:"now + are playing"},
+
+{u:2,q:"You _____ cheat in a competition. It is forbidden.",o:["don't have to","mustn't","could","have to"],a:1,e:"Mustn't = bị cấm/không được phép. Don't have to chỉ không bắt buộc, không mang nghĩa cấm.",t:"mustn't ≠ don't have to"},
+{u:2,q:"You _____ bring a ball. The school will provide one.",o:["mustn't","don't have to","can't","must"],a:1,e:"Don't have to = không cần thiết/không bắt buộc phải mang.",t:"không bắt buộc"},
+{u:2,q:"All players _____ follow the rules.",o:["has to","have to","having to","haves to"],a:1,e:"Players là số nhiều → have to + V nguyên mẫu.",t:"have to theo chủ ngữ"},
+{u:2,q:"Which sentence means 'Bạn bị cấm chạm vào người chơi khác'?",o:["You don't have to touch other players.","You must touch other players.","You mustn't touch other players.","You can touch other players."],a:2,e:"Mustn't diễn tả điều bị cấm: mustn't touch.",t:"mustn't = không được phép"},
+{u:2,q:"I enjoy _____ tennis after school.",o:["play","to play","playing","played"],a:2,e:"Enjoy đi với V-ing: enjoy playing.",t:"enjoy + V-ing"},
+{u:2,q:"She avoids _____ junk food.",o:["eat","to eat","eating","eats"],a:2,e:"Avoid + V-ing: avoids eating. Sau avoid không dùng to-infinitive trong cấu trúc ôn tập này.",t:"avoid + V-ing"},
+{u:2,q:"He finished _____ his homework.",o:["do","to do","does","doing"],a:3,e:"Finish + V-ing: finished doing.",t:"finish + V-ing"},
+{u:2,q:"They love _____ football.",o:["watch","watching","watched","watches"],a:1,e:"Love thường đi với V-ing trong danh sách ôn tập: love watching. (Một số trường hợp cũng có thể dùng to-infinitive.)",t:"love + V-ing"},
+{u:2,q:"Choose the correct sentence.",o:["I dislike get up early.","I dislike getting up early.","I dislike to getting up early.","I dislikes getting up early."],a:1,e:"Dislike + V-ing; chủ ngữ I nên dislike, không phải dislikes.",t:"dislike + V-ing"},
+{u:2,q:"You _____ wear a helmet. It is a safety requirement.",o:["must","mustn't","don't have to","can't"],a:0,e:"Must diễn tả sự cần thiết/nghĩa vụ. Câu nói đội mũ bảo hiểm là yêu cầu an toàn.",t:"must = phải"},
+{u:2,q:"Which pair has the correct meaning?",o:["mustn't = không bắt buộc; don't have to = bị cấm","mustn't = bị cấm; don't have to = không bắt buộc","mustn't = có thể; don't have to = phải","mustn't = nên; don't have to = không thể"],a:1,e:"Đây là cặp rất dễ nhầm: mustn't là cấm; don't have to là không cần/không bắt buộc.",t:"bẫy nghĩa phủ định"},
+{u:2,q:"She likes _____ in the sea.",o:["swim","swims","swimming","swam"],a:2,e:"Like + V-ing là cấu trúc được ôn trong Unit 2: likes swimming.",t:"like + V-ing"},
+{u:2,q:"You _____ use your phone during the test. It is not allowed.",o:["don't have to","mustn't","have to","can"],a:1,e:"Not allowed = không được phép → mustn't.",t:"not allowed → mustn't"},
+{u:2,q:"Which sentence is grammatically correct?",o:["He enjoys to play chess.","He enjoy playing chess.","He enjoys playing chess.","He enjoying play chess."],a:2,e:"He + enjoys (thêm -s); enjoy + V-ing → enjoys playing.",t:"chia động từ chính + V-ing phía sau"},
+{u:2,q:"In many contexts, _____ and _____ can both express obligation.",o:["mustn't / can't","must / have to","can / don't have to","mustn't / don't have to"],a:1,e:"Must và have to đều có thể diễn tả nghĩa vụ/sự cần thiết trong nhiều ngữ cảnh.",t:"must vs have to"},
+
+{u:3,q:"A bike is _____ than a car.",o:["cheap","cheaper","more cheap","the cheapest"],a:1,e:"Cheap là tính từ ngắn → thêm -er: cheaper; có than nên dùng so sánh hơn.",t:"adj ngắn + er"},
+{u:3,q:"A plane is _____ comfortable than a bus.",o:["comfortabler","more","most","the more"],a:1,e:"Comfortable là tính từ dài → more + adjective + than.",t:"tính từ dài dùng more"},
+{u:3,q:"This is _____ building in the city.",o:["taller","the tallest","the most tall","more tall"],a:1,e:"Có in the city và ý so sánh nhất; tall là tính từ ngắn → the tallest.",t:"the + adj-est"},
+{u:3,q:"My new phone is _____ than my old one.",o:["good","better","best","more good"],a:1,e:"Good là bất quy tắc: better (so sánh hơn), the best (so sánh nhất).",t:"good → better → the best"},
+{u:3,q:"This road is _____ than that one.",o:["bad","badder","worse","the worst"],a:2,e:"Bad là bất quy tắc; so sánh hơn là worse.",t:"bad → worse"},
+{u:3,q:"The red car is _____ expensive than the blue car.",o:["more","most","the most","expensiver"],a:0,e:"Expensive là tính từ dài: more expensive than.",t:"more + adj dài + than"},
+{u:3,q:"A motorbike is as _____ as a car in this situation.",o:["convenient","more convenient","conveniently","most convenient"],a:0,e:"As ... as dùng tính từ nguyên mẫu, không dùng more/most hoặc trạng từ ở đây.",t:"as + adj nguyên mẫu + as"},
+{u:3,q:"A bicycle isn't _____ fast _____ a motorbike.",o:["as / than","more / as","as / as","so / than"],a:2,e:"So sánh bằng phủ định: not as/so + adjective + as.",t:"not as ... as"},
+{u:3,q:"This test is _____ easier than the last one.",o:["very","much","most","the"],a:1,e:"Much đứng trước tính từ so sánh hơn để nhấn mạnh: much easier. Không dùng very faster/easier theo quy tắc trong tài liệu.",t:"much + comparative"},
+{u:3,q:"Which phrase is incorrect according to the review?",o:["much faster","a little cheaper","slightly better","very faster"],a:3,e:"Không dùng very để bổ nghĩa trực tiếp cho comparative. Dùng much/a lot/far hoặc a bit/a little/slightly.",t:"very faster là bẫy"},
+{u:3,q:"The weather is _____ today than yesterday.",o:["hotter","hoter","more hot","the hottest"],a:0,e:"Hot có dạng phụ âm-nguyên âm-phụ âm, thường gấp đôi phụ âm cuối rồi thêm -er: hotter.",t:"C-V-C → gấp đôi phụ âm"},
+{u:3,q:"She is _____ than she was last year.",o:["happyer","more happy","happier","the happiest"],a:2,e:"Happy kết thúc bằng phụ âm + y → đổi y thành i rồi thêm -er: happier.",t:"phụ âm + y → ier"},
+{u:3,q:"This is _____ restaurant in town.",o:["the nicer","the nicest","more nice","nicest than"],a:1,e:"Nice kết thúc bằng -e; so sánh nhất thêm -st và dùng the: the nicest.",t:"-e + st"},
+{u:3,q:"Which form is correct for the superlative of 'beautiful'?",o:["beautifulest","the beautifullest","the most beautiful","more beautiful"],a:2,e:"Beautiful là tính từ dài → the most + adjective.",t:"the most + adj dài"},
+{u:3,q:"A train is _____ faster than a bus.",o:["a little","the most","very","as"],a:0,e:"A little có thể đứng trước comparative để chỉ nhanh hơn một chút: a little faster.",t:"a little + comparative"},
+{u:3,q:"Which sentence is correct?",o:["This bag is more cheaper than that one.","This bag is cheaper than that one.","This bag is the cheaper than that one.","This bag is more cheap than that one."],a:1,e:"Cheap là tính từ ngắn nên dùng cheaper. Không dùng đồng thời more và -er.",t:"không dùng more + adj-er"},
+
+{u:4,q:"I _____ my grandparents yesterday.",o:["visit","visited","was visit","visiting"],a:1,e:"Yesterday là dấu hiệu quá khứ đơn; visit là động từ có quy tắc → visited.",t:"yesterday → Past Simple"},
+{u:4,q:"She didn't _____ to school last Monday.",o:["went","goes","go","going"],a:2,e:"Sau didn't dùng động từ nguyên mẫu: didn't go, không dùng went.",t:"didn't + V-inf"},
+{u:4,q:"_____ you watch the film last night?",o:["Do","Did","Were","Are"],a:1,e:"Last night → quá khứ đơn. Câu hỏi: Did + S + V nguyên mẫu?",t:"Did + S + V-inf?"},
+{u:4,q:"They _____ at home yesterday.",o:["was","were","are","be"],a:1,e:"Với to be ở quá khứ: you/we/they dùng were.",t:"they → were"},
+{u:4,q:"I _____ tired after the competition.",o:["were","am","was","did"],a:2,e:"I đi với was trong quá khứ của to be.",t:"I → was"},
+{u:4,q:"At 8 p.m. last night, I _____ a book.",o:["read","was reading","am reading","reads"],a:1,e:"At 8 p.m. last night là thời điểm cụ thể trong quá khứ, hành động đang diễn ra → was + V-ing.",t:"at + thời điểm quá khứ"},
+{u:4,q:"While I _____, my mother was cooking.",o:["study","studied","was studying","am studying"],a:2,e:"Hai hành động đang diễn ra song song: While + Past Continuous, Past Continuous.",t:"while + hành động đang diễn ra"},
+{u:4,q:"I was watching TV when the phone _____.",o:["was ringing","rings","rang","ring"],a:2,e:"Hành động đang diễn ra dùng was watching; hành động ngắn xen vào dùng Past Simple: rang.",t:"when + hành động xen vào"},
+{u:4,q:"Which sentence is correct?",o:["They was playing football.","They were playing football.","They did playing football.","They are played football."],a:1,e:"They dùng were; Past Continuous = were + V-ing.",t:"they + were + V-ing"},
+{u:4,q:"He _____ dinner when I arrived.",o:["cooked","was cooking","is cooking","cooks"],a:1,e:"Việc nấu ăn đang diễn ra thì tôi đến: was cooking (dài) + arrived (xen vào).",t:"hành động nền + hành động xen vào"},
+{u:4,q:"We _____ to the park two days ago.",o:["go","went","were go","going"],a:1,e:"Two days ago là quá khứ đơn; go là bất quy tắc → went.",t:"ago → Past Simple"},
+{u:4,q:"_____ she at school yesterday?",o:["Did","Was","Were","Does"],a:1,e:"Câu hỏi với to be quá khứ: Was + she ...? Không dùng Did với was.",t:"to be quá khứ: Was/Were + S?"},
+{u:4,q:"They _____ not at the match last Sunday.",o:["did","was","were","are"],a:2,e:"Phủ định to be quá khứ: were not/weren't. Chủ ngữ they dùng were.",t:"were not + địa điểm/trạng thái"},
+{u:4,q:"While the students were taking the test, the teacher _____ around the room.",o:["walked","was walking","walks","is walking"],a:1,e:"Theo mẫu hai hành động đang diễn ra song song với while, cả hai dùng Past Continuous.",t:"while + hai hành động song song"},
+{u:4,q:"Choose the best completion: I _____ my bag when the bus arrived.",o:["looked for","was looking for","am looking for","looks for"],a:1,e:"Tìm túi là hành động đang diễn ra; xe buýt đến là hành động xen vào → was looking for.",t:"hành động đang diễn ra + when"},
+{u:4,q:"Which statement about when and while is correct?",o:["When always takes Past Simple.","While always takes Past Continuous.","The tense depends on the meaning and relationship between actions.","Both words always take Present Simple."],a:2,e:"Tài liệu lưu ý when/while không cố định tuyệt đối với một thì; cần xét ý nghĩa và quan hệ giữa các hành động.",t:"đừng học máy móc when/while"}
+];
+let questions=[...bank], index=0, answers={};
+const $=id=>document.getElementById(id);
+function updateStats(){let done=Object.keys(answers).length, correct=Object.values(answers).filter(x=>x.correct).length; $('done').textContent=done+'/'+questions.length;$('score').textContent=correct;$('percent').textContent=done?Math.round(correct/done*100)+'%':'0%';$('bar').style.width=(done/questions.length*100)+'%';}
+function render(){
+ if(index>=questions.length){showResult();return}
+ const q=questions[index];$('counter').textContent=`Câu ${index+1}/${questions.length}`;$('unitname').textContent=`UNIT ${q.u}`;$('question').textContent=q.q;
+ $('options').innerHTML='';$('feedback').className='feedback';$('feedback').innerHTML='';
+ q.o.forEach((opt,i)=>{let b=document.createElement('button');b.className='opt';b.innerHTML=`<span class="letter">${'ABCD'[i]}.</span><span>${opt}</span>`;b.onclick=()=>choose(i);if(answers[index]){b.disabled=true;if(i===q.a)b.classList.add('correct');if(i===answers[index].choice&&i!==q.a)b.classList.add('wrong');} $('options').appendChild(b)});
+ if(answers[index]){let a=answers[index],f=$('feedback');f.className='feedback show '+(a.correct?'good':'bad');f.innerHTML=`<b>${a.correct?'Chính xác!':'Chưa đúng.'} Đáp án: ${'ABCD'[q.a]}. ${q.o[q.a]}</b><div class="explain">${q.e}</div><div class="small" style="margin-top:5px">Bẫy cần nhớ: ${q.t}</div>`;}
+ $('prev').disabled=index===0;$('next').textContent=index===questions.length-1?'Xem kết quả':'Câu tiếp theo →';updateStats();
+}
+function choose(i){if(answers[index])return;let q=questions[index];answers[index]={choice:i,correct:i===q.a};render();}
+function showResult(){ $('quiz').style.display='none';$('result').style.display='block';let done=Object.keys(answers).length,correct=Object.values(answers).filter(x=>x.correct).length;let pct=Math.round(correct/questions.length*100);$('finalscore').textContent=`${correct}/${questions.length} câu · ${pct}%`;$('message').textContent=pct>=85?'Rất tốt! Bạn đã nắm khá chắc các điểm ngữ pháp và bẫy thường gặp.':pct>=65?'Khá ổn! Hãy xem lại các câu sai và làm lại để chắc kiến thức.':'Bạn nên ôn lại từng Unit, đặc biệt là phần giải thích của các câu sai.';let wrong=questions.map((q,i)=>({q,i,a:answers[i]})).filter(x=>!x.a||!x.a.correct);$('wronglist').innerHTML=wrong.length?wrong.map(x=>`<div class="reviewitem"><b>Câu ${x.i+1} · Unit ${x.q.u}: ${x.q.q}</b><small>Bạn chọn: ${x.a?'ABCD'[x.a.choice]+'. '+x.q.o[x.a.choice]:'Chưa trả lời'} · Đáp án đúng: ${'ABCD'[x.q.a]}. ${x.q.o[x.q.a]}</small><div>${x.q.e}</div></div>`).join(''):'Không có câu sai. Xuất sắc!';}
+$('prev').onclick=()=>{if(index>0){index--;render()}};$('next').onclick=()=>{if(index<questions.length-1){index++;render()}else showResult()};
+function reset(){index=0;answers={};$('result').style.display='none';$('quiz').style.display='block';render();}
+$('restart').onclick=reset;$('again').onclick=reset;
+$('unit').onchange=()=>{let v=$('unit').value;questions=bank.filter(q=>v==='all'||String(q.u)===v);reset()};
+$('shuffle').onclick=()=>{questions=[...questions].sort(()=>Math.random()-.5);reset()};
+render();
+</script>
+</body></html>
